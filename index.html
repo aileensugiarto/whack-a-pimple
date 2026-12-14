@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Gaegu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu&display=swap" rel="stylesheet">
+    <title>Whack a Pimple</title>
+    <style>
+        /* Remove blue click/tap highlights */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Prevent image selection */
+        img {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Prevent text selection */
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .title-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .title {
+            width: 450px;
+        }
+
+        .score {
+            font-family: gaegu;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 5px;
+            margin-top: 10px;
+        }
+
+        #board {
+            width: 550px;
+            height: 550px;
+            margin: 0 auto;
+
+            position: relative;
+
+            background: url(images/back.png);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+
+        #board div {
+            width: 50px;
+            height: 50px;
+
+            position: absolute;
+
+            background-image: url(images/hole2.png);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+
+        #board div img {
+            position: absolute;
+            bottom: 8px;
+            left: -8px;
+            width: 140%;
+            height: 140%;
+            object-fit: fill;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        #board div img.blackhead {
+            width: 100%;
+            height: 100%;
+            left: 2px;
+            bottom: 5px;
+        }
+
+        #board div img.splat {
+            width: 180%;
+            height: 180%;
+            bottom: -8px;
+            left: -15px;
+        }
+
+        #hammer {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            left: 0;
+            top: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-10%, -70%) rotate(-40deg);
+            transform-origin: 70% 70%;
+        }
+
+        /* Hammer hitting animation */
+        #hammer.hit {
+            animation: hammerHit 0.2s ease-in-out;
+        }
+
+        @keyframes hammerHit {
+            0% {
+                transform: translate(-10%, -70%) rotate(-45deg);
+            }
+
+            50% {
+                transform: translate(-10%, -70%) rotate(35deg);
+            }
+
+            100% {
+                transform: translate(-10%, -70%) rotate(-45deg);
+            }
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.65);
+            justify-content: center;
+            align-items: center;
+            z-index: 100000;
+        }
+
+        .modal-box {
+            background: #fff5e6;
+            width: 350px;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            border: 5px solid #f5b66b;
+            box-shadow: 0 8px 0 #d99b55;
+        }
+
+        .gameover-title {
+            font-family: Gaegu, cursive;
+            font-size: 45px;
+            color: #ed6868;
+            margin: 0;
+        }
+
+        .crying-duck {
+            margin-top: 20px;
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            animation: cryingDuckMove 1s ease-in-out infinite;
+        }
+
+        @keyframes cryingDuckMove {
+            0%,
+            100% {
+                transform: rotate(-8deg);
+            }
+
+            50% {
+                transform: rotate(8deg);
+            }
+        }
+
+        .final-score {
+            font-family: Gaegu, cursive;
+            font-size: 27px;
+            color: #805b43;
+        }
+
+        .retry-btn { 
+            background-color: #ffad63;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 12px 35px;
+            font-family: gaegu;
+            font-size: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #d98743;
+            transition: 0.15s;
+        }
+
+        .retry-btn:hover {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #d98743;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="title-container">
+        <img src="images/text-title.png" class="title">
+    </div>
+
+    <h2 class="score">
+        Pop Points =
+        <span id="score">0 </span>
+    </h2>
+
+    <!-- 3x3 -->
+    <div id="board">
+
+    </div>
+
+    <!-- Hammer -->
+    <img src="images/hammer.png" id="hammer" alt="">
+
+    <!-- GAVE OVER MODAL -->
+    <div id="gameOverModal" class="modal-overlay">
+        <div class="modal-box">
+            <h1 class="gameover-title">GAME OVER</h1>
+
+            <img src="images/crying-duck.png" class="crying-duck" id="cryingDuck">
+
+            <h2 class="final-score">
+                Pop Points =
+                <span id="finalScore">0</span>
+            </h2>
+
+            <button class="retry-btn" onclick="restartGame()">
+                Retry
+            </button>
+        </div>
+    </div>
+
+    <!-- how to play description -->
+    <div class="instructions" style="position: absolute; top: 30%; left: 5%;">
+        <h2 style="font-family: gaegu; font-size: 28px; margin-left: 20px; margin-bottom: 0px;">How to play?</h2>
+        <ul style="font-family: gaegu; font-weight: 600; font-size: 20px; margin-top: 10px;">
+            <li>Hit 2x to pop the <span style="color: red;">red pimple</span> </li>
+            <li>Hit 1x to pop the <span style="color: #585252;">blackhead</span> </li>
+            <li>Don't hit the duck</li>
+        </ul>
+    </div>
+
+    <div class="instructions" style="position: absolute; top: 30%; right: 5%;">
+        <h2 style="font-family: gaegu; font-size: 28px; margin-left: 20px; margin-bottom: 0px;">Thank you for playing!</h2>
+        <ul style="font-family: gaegu; font-weight: 600; font-size: 20px; margin-top: 10px;">
+            <li>Where to get code? 👇</li>
+            <li></li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
