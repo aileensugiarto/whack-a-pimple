@@ -509,5 +509,4 @@ window.addEventListener("resize", function() {
     resizeTimeout = setTimeout(() => {
         repositionBoard();
     }, 100);
-
 });

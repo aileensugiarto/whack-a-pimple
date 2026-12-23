@@ -63,37 +63,11 @@
 
         /* GAME LAYOUT */
         .game-layout {
-            width: min(100%, 1050px);
+            width: min(100%, 550px);
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 550px) minmax(0, 1fr);
+            display: flex;
+            justify-content: center;
             align-items: center;
-            gap: clamp(12px, 2vw, 28px);
-        }
-
-        /* SIDE PANELS */
-        .side-panel {
-            font-family: Gaegu, cursive;
-            font-size: 21px;
-            font-weight: 700;
-            line-height: 1.25;
-            overflow-wrap: anywhere;
-        }
-
-        .side-panel h2 {
-            font-size: 28px;
-            line-height: 1.05;
-            margin: 0 0 8px;
-        }
-
-        .side-panel ul {
-            margin: 0;
-            padding-left: 24px;
-        }
-
-        .side-panel a {
-            color: #0d6efd;
-            overflow-wrap: anywhere;
         }
 
         /* GAME BOARD */
@@ -176,7 +150,6 @@
         /* MOBILE HAMMER */
         @media (hover: none),
         (pointer: coarse) {
-
             #hammer {
                 display: block;
                 opacity: 0;
@@ -231,9 +204,7 @@
         }
 
         @keyframes cryingDuckMove {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: rotate(-8deg);
             }
 
@@ -269,49 +240,22 @@
 
         /* TABLET & MOBILE */
         @media (max-width: 760px) {
-
             body {
                 padding: 12px 14px 28px;
             }
 
             .game-layout {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 12px;
+                width: 100%;
                 max-width: 550px;
             }
 
             #board {
-                width: min(100%, 550px);
-            }
-
-            .side-panel {
                 width: 100%;
-                font-size: 19px;
-                text-align: center;
-                padding: 8px 12px;
-                border-radius: 16px;
-                background: #fff1df;
-            }
-
-            .side-panel h2 {
-                font-size: 25px;
-                margin-bottom: 4px;
-            }
-
-            .side-panel ul {
-                display: inline-block;
-                text-align: left;
-                padding-left: 22px;
-            }
-
-            .thanks-panel {
-                margin-top: 0;
             }
         }
 
         /* SMALL PHONES */
         @media (max-width: 380px) {
-
             body {
                 padding-left: 9px;
                 padding-right: 9px;
@@ -319,14 +263,6 @@
 
             .score {
                 margin-bottom: 6px;
-            }
-
-            .side-panel {
-                font-size: 17px;
-            }
-
-            .side-panel h2 {
-                font-size: 23px;
             }
         }
 
@@ -345,39 +281,9 @@
         Pop Points = <span id="score">0</span>
     </h2>
 
-    <!-- GAME -->
+    <!-- GAME BOARD -->
     <main class="game-layout">
-
-        <!-- INSTRUCTIONS -->
-        <section class="side-panel instructions-panel">
-            <h2>How to play?</h2>
-
-            <ul>
-                <li>Hit 2x to pop the <span style="color: red;">red pimple</span></li>
-                <li>Hit 1x to pop the <span style="color: #585252;">blackhead</span></li>
-                <li>Don't hit the duck</li>
-            </ul>
-        </section>
-
-        <!-- GAME BOARD -->
         <div id="board" aria-label="Game board"></div>
-
-        <!-- THANK YOU -->
-        <section class="side-panel thanks-panel">
-            <h2>Thank you for playing!</h2>
-
-            <ul>
-                <li>Get the <span>code</span> 👇</li>
-                <li>
-                    <a href="https://github.com/aileensugiarto/whack-a-pimple"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        GitHub repository
-                    </a>
-                </li>
-            </ul>
-        </section>
-
     </main>
 
     <!-- HAMMER CURSOR -->
